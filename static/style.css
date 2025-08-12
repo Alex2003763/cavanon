@@ -1,0 +1,135 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --bg-color: #1a1c20;
+    --panel-bg-color: #25282e;
+    --text-color: #d1d5db;
+    --primary-color: #4f8fef;
+    --border-color: #373a40;
+    --font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 2rem;
+    line-height: 1.6;
+}
+
+h2, h3, h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5em;
+    margin-bottom: 1em;
+}
+
+/* --- Layout --- */
+#game-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: auto;
+}
+
+#main-content {
+    flex: 3;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+#side-panel {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.panel {
+    background-color: var(--panel-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Story & Map --- */
+#location-description {
+    font-size: 1.1rem;
+    white-space: pre-wrap;
+}
+
+#map-grid {
+    display: grid;
+    gap: 4px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    border-radius: 4px;
+}
+
+.map-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 3px;
+}
+
+.map-cell.cell-player {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 12px var(--primary-color);
+}
+
+.map-cell.cell-wall {
+    background-color: #4a4e57;
+}
+
+.map-cell.cell-door_n,
+.map-cell.cell-door_s,
+.map-cell.cell-door_e,
+.map-cell.cell-door_w {
+    background-color: #8c6f4c; /* A brownish color for doors */
+    border: 1px solid #a18057;
+}
+
+/* --- Character & Actions --- */
+#char-attributes p, #char-status p {
+    margin: 0.5em 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+#action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#action-buttons button {
+    font-family: var(--font-family);
+    font-size: 1rem;
+    font-weight: 500;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.8rem;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#action-buttons button:hover {
+    background-color: #3a75c4;
+}
+
+#action-buttons button:active {
+    transform: scale(0.98);
+}
